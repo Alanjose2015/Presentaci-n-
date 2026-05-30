@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación - José</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d1117; /* Fondo oscuro GitHub */
+            background-image: radial-gradient(circle at 50% 50%, #1f242e 0%, #0d1117 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            perspective: 1200px;
+            overflow: hidden;
+        }
+
+        /* --- CONTENEDOR 3D --- */
+        .card-container {
+            width: 350px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+
+        /* Efecto hover: gira la tarjeta */
+        .card-container:hover {
+            transform: rotateY(180deg);
+        }
+
+        /* --- CARAS DE LA TARJETA --- */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* --- FRENTE --- */
+        .card-front {
+            background: linear-gradient(145deg, #161b22, #21262d);
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            text-align: center;
+        }
+
+        .image-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 5px solid #238636; /* Borde verde */
+            box-shadow: 0 0 30px rgba(35, 134, 54, 0.4);
+            background: #000;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta la imagen para llenar el círculo sin deformar */
+        }
+
+        .card-front h1 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            color: #ffffff;
+        }
+
+        .card-front p.subtitle {
+            font-size: 14px;
+            color: #8b949e;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- REVERSO --- */
+        .card-back {
+            background: linear-gradient(145deg, #238636, #2ea043);
+            color: white;
+            transform: rotateY(180deg);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .card-back h2 {
+            font-size: 24px;
+            margin: 0 0 15px 0;
+        }
+
+        .card-back p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #f0f0f0;
+            margin-bottom: 25px;
+        }
+
+        .btn-action {
+            background: white;
+            color: #238636;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+        }
+
+        /* Fondo animado */
+        .bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(35,134,54,0.3) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="card-container">
+        <!-- FRENTE: Foto y Nombre -->
+        <div class="card-face card-front">
+            <div class="image-frame">
+                <!-- ⚠️ IMPORTANTE: Asegúrate de que el archivo se llame José.png y esté en la misma carpeta -->
+                <img src="José.png" alt="Foto de José">
+            </div>
+            
+            <h1>José</h1>
+            <p class="subtitle">Desarrollador & Creador</p>
+            <div class="tag" style="margin-top:20px; background:rgba(255,255,255,0.1); padding:5px 15px; border-radius:15px; font-size:12px;">Portfolio 2024</div>
+        </div>
+
+        <!-- REVERSO: Información -->
+        <div class="card-face card-back">
+            <h2>Bienvenido</h2>
+            <p>
+                Soy José, apasionado por la tecnología y la creación de soluciones digitales.
+                Especializado en desarrollo web y experiencias interactivas.
+            </p>
+            <a href="https://github.com/tu-usuario" class="btn-action">Ver GitHub</a>
+        </div>
+    </div>
+
+</body>
+</html>
