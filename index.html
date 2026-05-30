@@ -3,174 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentación - José</title>
+    <title>José | Senior Web Developer</title>
     <style>
-        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7b2cbf;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
         body {
             margin: 0;
-            padding: 0;
-            background-color: #0d1117; /* Fondo oscuro GitHub */
-            background-image: radial-gradient(circle at 50% 50%, #1f242e 0%, #0d1117 100%);
+            height: 100vh;
+            background-color: var(--dark);
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            perspective: 1200px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow: hidden;
+            perspective: 1500px; /* Perspectiva más fuerte para 3D real */
         }
 
-        /* --- CONTENEDOR 3D --- */
-        .card-container {
-            width: 350px;
-            height: 500px;
+        /* Fondo con luces dinámicas */
+        .bg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(123, 44, 191, 0.15), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(0, 242, 255, 0.15), transparent 40%);
+            z-index: -1;
+        }
+
+        .card-wrapper {
+            width: 360px;
+            height: 520px;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-            cursor: pointer;
+            transition: transform 0.1s ease-out;
         }
 
-        /* Efecto hover: gira la tarjeta */
-        .card-container:hover {
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 24px;
+        }
+
+        .card-wrapper:hover .card {
             transform: rotateY(180deg);
         }
 
-        /* --- CARAS DE LA TARJETA --- */
-        .card-face {
+        /* CARAS DE LA TARJETA */
+        .face {
             position: absolute;
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
             border-radius: 24px;
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 30px;
+            padding: 25px;
             box-sizing: border-box;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-
-        /* --- FRENTE --- */
-        .card-front {
-            background: linear-gradient(145deg, #161b22, #21262d);
-            border: 1px solid #30363d;
-            color: #c9d1d9;
-            text-align: center;
-        }
-
-        .image-frame {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
             overflow: hidden;
-            margin-bottom: 25px;
-            border: 5px solid #238636; /* Borde verde */
-            box-shadow: 0 0 30px rgba(35, 134, 54, 0.4);
-            background: #000;
         }
 
-        .image-frame img {
+        /* EFECTO DE BRILLO EN SUPERFICIE */
+        .face::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(
+                800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255,255,255,0.06),
+                transparent 40%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* FRENTE */
+        .front {
+            z-index: 2;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+
+        /* FOTO GIGANTE 3D */
+        .photo-container {
+            position: relative;
+            width: 220px; /* FOTO MUY GRANDE */
+            height: 220px;
+            margin-bottom: 20px;
+            transform: translateZ(60px); /* La foto flota 60px hacia afuera */
+            transition: transform 0.1s ease-out;
+            z-index: 10;
+        }
+
+        .photo-frame {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Recorta la imagen para llenar el círculo sin deformar */
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 0 30px rgba(0, 242, 255, 0.2),
+                0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+            position: relative;
         }
 
-        .card-front h1 {
-            font-size: 28px;
-            margin: 0 0 10px 0;
-            color: #ffffff;
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Si la imagen no tiene fondo transparente, esto ayuda a que se vea bien */
+            filter: contrast(1.1) brightness(1.05); 
         }
 
-        .card-front p.subtitle {
-            font-size: 14px;
-            color: #8b949e;
+        /* Anillo de luz detrás de la foto */
+        .photo-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.4), transparent 70%);
+            z-index: -1;
+            filter: blur(20px);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
             margin: 0;
+            letter-spacing: -1px;
+            transform: translateZ(30px);
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .role {
+            font-size: 14px;
+            color: var(--primary);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            margin: 8px 0 30px 0;
+            font-weight: 600;
+            transform: translateZ(30px);
         }
 
-        /* --- REVERSO --- */
-        .card-back {
-            background: linear-gradient(145deg, #238636, #2ea043);
-            color: white;
-            transform: rotateY(180deg);
+        .specs {
+            display: flex;
+            gap: 15px;
+            transform: translateZ(20px);
+        }
+
+        .spec {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
             text-align: center;
+        }
+        .spec span { display: block; font-size: 18px; font-weight: bold; color: #fff; }
+        .spec small { font-size: 10px; color: #aaa; text-transform: uppercase; }
+
+        /* REVERSO */
+        .back {
+            transform: rotateY(180deg);
             justify-content: center;
+            background: linear-gradient(135deg, rgba(10,10,15,0.95), rgba(20,20,30,0.95));
+            border: 1px solid rgba(123, 44, 191, 0.3);
         }
 
-        .card-back h2 {
-            font-size: 24px;
+        .back-content {
+            text-align: center;
+            transform: translateZ(40px);
+        }
+
+        .back h2 {
+            font-size: 26px;
             margin: 0 0 15px 0;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .card-back p {
+        .back p {
             font-size: 15px;
             line-height: 1.6;
-            color: #f0f0f0;
+            color: #ccc;
             margin-bottom: 25px;
+            padding: 0 10px;
         }
 
-        .btn-action {
-            background: white;
-            color: #238636;
-            padding: 12px 25px;
-            border-radius: 8px;
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .tech {
+            font-size: 11px;
+            padding: 6px 12px;
+            background: rgba(123, 44, 191, 0.15);
+            color: #d8b4fe;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(90deg, var(--primary), #00c3ff);
+            color: #000;
+            font-weight: 800;
             text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.2s;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+            transition: all 0.3s;
         }
-
-        .btn-action:hover {
+        .contact-btn:hover {
             transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.6);
         }
 
-        /* Fondo animado */
-        .bg-glow {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(35,134,54,0.3) 0%, rgba(0,0,0,0) 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            animation: pulse 4s infinite ease-in-out;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
-            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.2); }
-        }
     </style>
 </head>
 <body>
 
     <div class="bg-glow"></div>
 
-    <div class="card-container">
-        <!-- FRENTE: Foto y Nombre -->
-        <div class="card-face card-front">
-            <div class="image-frame">
-                <!-- ⚠️ IMPORTANTE: Asegúrate de que el archivo se llame José.png y esté en la misma carpeta -->
-                <img src="José.png" alt="Foto de José">
-            </div>
+    <div class="card-wrapper" id="cardWrapper">
+        <div class="card">
             
-            <h1>José</h1>
-            <p class="subtitle">Desarrollador & Creador</p>
-            <div class="tag" style="margin-top:20px; background:rgba(255,255,255,0.1); padding:5px 15px; border-radius:15px; font-size:12px;">Portfolio 2024</div>
-        </div>
+            <!-- FRENTE -->
+            <div class="face front">
+                <div class="photo-container">
+                    <div class="photo-glow"></div>
+                    <div class="photo-frame">
+                        <!-- ⚠️ CAMBIA "TU_REPOSITORIO" POR EL NOMBRE DE TU REPO -->
+                        <img src="https://raw.githubusercontent.com/injose2015/TU_REPOSITORIO/main/jose.png" alt="José">
+                    </div>
+                </div>
+                <h1 class="name">José</h1>
+                <div class="role">Senior Web Architect</div>
+                
+                <div class="specs">
+                    <div class="spec"><span>5+</span><small>Años</small></div>
+                    <div class="spec"><span>50+</span><small>Proyectos</small></div>
+                    <div class="spec"><span>100%</span><small>Focus</small></div>
+                </div>
+            </div>
 
-        <!-- REVERSO: Información -->
-        <div class="card-face card-back">
-            <h2>Bienvenido</h2>
-            <p>
-                Soy José, apasionado por la tecnología y la creación de soluciones digitales.
-                Especializado en desarrollo web y experiencias interactivas.
-            </p>
-            <a href="https://github.com/tu-usuario" class="btn-action">Ver GitHub</a>
+            <!-- REVERSO -->
+            <div class="face back">
+                <div class="back-content">
+                    <h2>Desarrollo de Alto Nivel</h2>
+                    <p>
+                        Diseño y desarrollo de ecosistemas digitales escalables. 
+                        Especializado en arquitectura frontend moderna, optimización de rendimiento 
+                        y experiencias de usuario inmersivas.
+                    </p>
+                    
+                    <div class="tech-grid">
+                        <span class="tech">React</span>
+                        <span class="tech">Node.js</span>
+                        <span class="tech">TypeScript</span>
+                        <span class="tech">Three.js</span>
+                        <span class="tech">AWS</span>
+                        <span class="tech">UI/UX</span>
+                    </div>
+
+                    <a href="https://github.com/injose2015" class="contact-btn">Ver Portafolio</a>
+                </div>
+            </div>
+
         </div>
     </div>
 
+    <script>
+        const wrapper = document.getElementById('cardWrapper');
+        const card = document.querySelector('.card');
+        const photoContainer = document.querySelector('.photo-container');
+        const cardFaces = document.querySelectorAll('.face');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
+
+            // Rotación de la tarjeta
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            
+            // Movimiento de la foto (efecto parallax más fuerte)
+            photoContainer.style.transform = `translateZ(60px) translateX(${x * 1.5}px) translateY(${y * 1.5}px)`;
+
+            // Efecto de brillo en las caras
+            cardFaces.forEach(face => {
+                const rect = face.getBoundingClientRect();
+                const mouseX = e.pageX - rect.left;
+                const mouseY = e.pageY - rect.top;
+                face.style.setProperty('--mouse-x', mouseX + 'px');
+                face.style.setProperty('--mouse-y', mouseY + 'px');
+            });
+        });
+
+        // Reset al salir
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            photoContainer.style.transform = `translateZ(60px)`;
+        });
+    </script>
 </body>
-</html>
+    </html>
